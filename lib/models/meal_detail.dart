@@ -6,7 +6,7 @@ class MealDetail {
   final String instructions;
   final String thumbnail;
   final String? youtube;
-  final Map<String, String> ingredients; // ingredient -> measure
+  final Map<String, String> ingredients; 
 
   MealDetail({
     required this.id,
@@ -20,24 +20,25 @@ class MealDetail {
   });
 
   factory MealDetail.fromJson(Map<String, dynamic> json) {
-    // collect ingredients (strIngredient1..20)
     final Map<String, String> ingredients = {};
-    for (var i = 1; i <= 20; i++) {
+
+    for (int i = 1; i <= 20; i++) {
       final ing = json['strIngredient$i'];
       final meas = json['strMeasure$i'];
-      if (ing != null && (ing as String).trim().isNotEmpty) {
-        ingredients[ing as String] = (meas ?? '') as String;
+
+      if (ing != null && ing.toString().trim().isNotEmpty) {
+        ingredients[ing.toString().trim()] = meas?.toString().trim() ?? '';
       }
     }
 
     return MealDetail(
-      id: json['idMeal'] as String,
-      name: json['strMeal'] as String,
-      category: json['strCategory'] as String? ?? '',
-      area: json['strArea'] as String? ?? '',
-      instructions: json['strInstructions'] as String? ?? '',
-      thumbnail: json['strMealThumb'] as String? ?? '',
-      youtube: json['strYoutube'] as String?,
+      id: json['idMeal']?.toString() ?? '',
+      name: json['strMeal']?.toString() ?? '',
+      category: json['strCategory']?.toString() ?? '',
+      area: json['strArea']?.toString() ?? '',
+      instructions: json['strInstructions']?.toString() ?? '',
+      thumbnail: json['strMealThumb']?.toString() ?? '',
+      youtube: json['strYoutube']?.toString(),
       ingredients: ingredients,
     );
   }

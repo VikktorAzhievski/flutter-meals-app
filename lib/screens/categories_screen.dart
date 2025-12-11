@@ -34,7 +34,14 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               Navigator.pushNamed(context, '/detail');
             },
             tooltip: 'Random recipe',
-          )
+          ),
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.pushNamed(context, '/favorites');
+            },
+            tooltip: 'Favorites',
+          ),
         ],
       ),
       body: Column(
@@ -42,8 +49,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           SearchInput(
             hint: 'Search categories...',
             onSubmitted: (q) {
-              // simple client-side filter
-              // if empty -> reload
               if (q.trim().isEmpty) {
                 provider.loadCategories();
                 return;
